@@ -1,0 +1,262 @@
+/* ==UserStyle==
+@name           Romeo — neon VS Code Discord
+@namespace      romeo-discord-theme
+@version        1.0.0
+@description    Neon green + hot pink, high-contrast, VS Code-style cyberpunk theme for Discord in the browser. Click the gear in Stylus to customise.
+@author         romeo
+@license        MIT
+@homepageURL    https://github.com/berlin-ontopxd/romeo-discord-theme
+@updateURL      https://raw.githubusercontent.com/berlin-ontopxd/romeo-discord-theme/main/src/romeo.user.css
+@preprocessor   default
+@var color      romeoGreen   "Main accent (green)"        #39ff14
+@var color      romeoPink    "Second accent (pink)"       #ff2e97
+@var color      romeoCyan    "Third accent (cyan)"        #00ffc6
+@var color      romeoYellow  "Numbers / warnings"         #ffe600
+@var color      romeoBg      "Chat background"            #000000
+@var color      romeoBg2     "Channel list background"    #050805
+@var color      romeoBg3     "Server list background"     #020302
+@var color      romeoBgFloat "Popups / menus"             #0a0a0a
+@var color      romeoText    "Text"                       #f2fff2
+@var color      romeoMuted   "Muted text"                 #8fbf8f
+@var text       romeoFont    "Font"                       "'JetBrains Mono', Menlo, 'SF Mono', monospace"
+@var number     romeoRadius  "Corner roundness"           [8, 0, 24, 1, "px"]
+@var number     romeoBorder  "High-contrast border width" [1, 0, 3, 1, "px"]
+@var number     romeoGlowPx  "Neon glow size"             [10, 0, 30, 1, "px"]
+@var text       romeoImage   "Wallpaper (url(...) or none)" "none"
+@var range      romeoOpacity "Panel solidness"            [0.82, 0.3, 1, 0.01]
+@var checkbox   romeoScan    "CRT scanlines"              1
+==/UserStyle== */
+
+@-moz-document domain("discord.com") {
+
+:root {
+  --romeo-green: var(--romeoGreen);
+  --romeo-pink: var(--romeoPink);
+  --romeo-cyan: var(--romeoCyan);
+  --romeo-yellow: var(--romeoYellow);
+  --romeo-bg: var(--romeoBg);
+  --romeo-bg-2: var(--romeoBg2);
+  --romeo-bg-3: var(--romeoBg3);
+  --romeo-bg-float: var(--romeoBgFloat);
+  --romeo-text: var(--romeoText);
+  --romeo-muted: var(--romeoMuted);
+  --romeo-font: var(--romeoFont);
+  --romeo-radius: var(--romeoRadius);
+  --romeo-border: var(--romeoBorder);
+  --romeo-glow: 0 0 var(--romeoGlowPx);
+  --romeo-bg-image: var(--romeoImage);
+  --romeo-bg-opacity: var(--romeoOpacity);
+  --romeo-scanlines: var(--romeoScan);
+}
+
+/* ============================================================
+   Discord colour variables → romeo palette
+   ============================================================ */
+.theme-dark, .theme-darker, .theme-midnight, .visual-refresh, :root {
+  --background-primary: var(--romeo-bg);
+  --background-secondary: var(--romeo-bg-2);
+  --background-secondary-alt: var(--romeo-bg-2);
+  --background-tertiary: var(--romeo-bg-3);
+  --background-accent: var(--romeo-pink);
+  --background-floating: var(--romeo-bg-float);
+  --background-nested-floating: var(--romeo-bg-float);
+  --background-mobile-primary: var(--romeo-bg);
+  --background-mobile-secondary: var(--romeo-bg-2);
+  --background-message-hover: color-mix(in srgb, var(--romeo-green) 6%, transparent);
+  --background-modifier-hover: color-mix(in srgb, var(--romeo-green) 9%, transparent);
+  --background-modifier-active: color-mix(in srgb, var(--romeo-green) 14%, transparent);
+  --background-modifier-selected: color-mix(in srgb, var(--romeo-green) 18%, transparent);
+  --background-modifier-accent: color-mix(in srgb, var(--romeo-green) 30%, transparent);
+
+  /* visual-refresh names */
+  --bg-base-primary: var(--romeo-bg);
+  --bg-base-secondary: var(--romeo-bg-2);
+  --bg-base-tertiary: var(--romeo-bg-3);
+  --bg-surface-raised: var(--romeo-bg-float);
+  --bg-surface-overlay: var(--romeo-bg-float);
+  --bg-mod-subtle: color-mix(in srgb, var(--romeo-green) 8%, transparent);
+  --bg-mod-strong: color-mix(in srgb, var(--romeo-green) 16%, transparent);
+  --bg-brand: var(--romeo-pink);
+  --chat-background-default: var(--romeo-bg);
+  --border-subtle: color-mix(in srgb, var(--romeo-green) 45%, transparent);
+  --border-faint: color-mix(in srgb, var(--romeo-green) 25%, transparent);
+  --border-normal: var(--romeo-green);
+  --border-strong: var(--romeo-green);
+
+  --text-normal: var(--romeo-text);
+  --text-default: var(--romeo-text);
+  --text-strong: #ffffff;
+  --text-muted: var(--romeo-muted);
+  --text-link: var(--romeo-pink);
+  --text-brand: var(--romeo-pink);
+  --text-positive: var(--romeo-green);
+  --text-warning: var(--romeo-yellow);
+  --header-primary: #ffffff;
+  --header-secondary: var(--romeo-muted);
+  --channels-default: var(--romeo-muted);
+  --channel-icon: var(--romeo-green);
+  --interactive-normal: var(--romeo-muted);
+  --interactive-hover: var(--romeo-green);
+  --interactive-active: #ffffff;
+  --interactive-muted: color-mix(in srgb, var(--romeo-muted) 45%, transparent);
+  --icon-default: var(--romeo-muted);
+
+  --brand-experiment: var(--romeo-pink);
+  --brand-500: var(--romeo-pink);
+  --brand-560: var(--romeo-pink);
+  --brand-360: var(--romeo-pink);
+  --control-brand-foreground: var(--romeo-pink);
+  --mention-foreground: var(--romeo-pink);
+  --mention-background: color-mix(in srgb, var(--romeo-pink) 18%, transparent);
+  --info-positive-foreground: var(--romeo-green);
+  --status-positive: var(--romeo-green);
+  --green-360: var(--romeo-green);
+
+  --channeltextarea-background: var(--romeo-bg-2);
+  --input-background: var(--romeo-bg-2);
+  --modal-background: var(--romeo-bg-float);
+  --modal-footer-background: var(--romeo-bg-2);
+  --scrollbar-thin-thumb: var(--romeo-green);
+  --scrollbar-thin-track: transparent;
+  --scrollbar-auto-thumb: var(--romeo-green);
+  --scrollbar-auto-track: var(--romeo-bg-3);
+  --scrollbar-auto-scrollbar-color-thumb: var(--romeo-green);
+  --scrollbar-auto-scrollbar-color-track: var(--romeo-bg-3);
+
+  --font-primary: var(--romeo-font);
+  --font-display: var(--romeo-font);
+  --font-headline: var(--romeo-font);
+  --font-code: var(--romeo-font);
+  --radius-sm: var(--romeo-radius);
+  --radius-md: var(--romeo-radius);
+}
+
+/* ============================================================
+   Wallpaper + scanlines
+   ============================================================ */
+#app-mount {
+  background:
+    radial-gradient(1200px 700px at 8% 10%, color-mix(in srgb, var(--romeo-green) 16%, transparent), transparent 60%),
+    radial-gradient(1100px 800px at 95% 92%, color-mix(in srgb, var(--romeo-pink) 22%, transparent), transparent 60%),
+    var(--romeo-bg-image), #000 !important;
+  background-size: cover !important;
+}
+#app-mount::after {
+  content: "";
+  position: fixed; inset: 0; pointer-events: none; z-index: 9999;
+  opacity: calc(var(--romeo-scanlines) * 0.05);
+  background: repeating-linear-gradient(0deg, #fff 0 1px, transparent 1px 3px);
+}
+[class*="app_"], [class*="bg_"], [class*="layers_"], [class*="layer_"] { background: transparent !important; }
+[class*="chat_"], [class*="chatContent_"], main[class*="chatContent"] {
+  background: color-mix(in srgb, var(--romeo-bg) calc(var(--romeo-bg-opacity) * 100%), transparent) !important;
+}
+[class*="sidebar_"] {
+  background: color-mix(in srgb, var(--romeo-bg-2) calc(var(--romeo-bg-opacity) * 100%), transparent) !important;
+  border-right: var(--romeo-border) solid var(--romeo-green) !important;
+}
+nav[class*="guilds_"] {
+  background: color-mix(in srgb, var(--romeo-bg-3) calc(var(--romeo-bg-opacity) * 100%), transparent) !important;
+  border-right: var(--romeo-border) solid color-mix(in srgb, var(--romeo-green) 55%, transparent) !important;
+}
+
+/* ============================================================
+   VS Code-ish details
+   ============================================================ */
+/* channel header = editor tab bar, pink top line like an active tab */
+section[class*="title_"], [class*="titleWrapper_"] {
+  background: #000 !important;
+  border-top: 2px solid var(--romeo-pink) !important;
+  border-bottom: var(--romeo-border) solid var(--romeo-green) !important;
+  box-shadow: none !important;
+}
+
+/* selected channel = high-contrast dashed outline (like VS Code HC focus) */
+[class*="modeSelected_"] [class*="link_"], [class*="selected_"] > [class*="link_"] {
+  background: color-mix(in srgb, var(--romeo-green) 14%, transparent) !important;
+  outline: 1px dashed var(--romeo-green);
+  outline-offset: -1px;
+  border-radius: var(--romeo-radius);
+}
+[class*="modeSelected_"] [class*="name_"] { color: var(--romeo-green) !important; text-shadow: var(--romeo-glow) color-mix(in srgb, var(--romeo-green) 60%, transparent); }
+
+/* bottom user panel = pink VS Code status bar */
+section[class*="panels_"] {
+  background: var(--romeo-pink) !important;
+  border-radius: 0 !important;
+}
+section[class*="panels_"] * { color: #000 !important; }
+section[class*="panels_"] svg { color: #000 !important; }
+
+/* message box glow */
+[class*="channelTextArea_"] [class*="scrollableContainer_"], [class*="channelTextArea_"] > [class*="scrollableContainer_"] {
+  background: var(--romeo-bg-2) !important;
+  border: var(--romeo-border) solid var(--romeo-green) !important;
+  border-radius: var(--romeo-radius) !important;
+  box-shadow: var(--romeo-glow) color-mix(in srgb, var(--romeo-green) 35%, transparent) !important;
+}
+[class*="channelTextArea_"]:focus-within [class*="scrollableContainer_"] {
+  border-color: var(--romeo-pink) !important;
+  box-shadow: var(--romeo-glow) color-mix(in srgb, var(--romeo-pink) 45%, transparent) !important;
+}
+
+/* usernames glow a bit */
+[class*="username_"] { text-shadow: 0 0 6px color-mix(in srgb, currentColor 45%, transparent); }
+
+/* mentions & replies */
+[class*="mentioned_"] {
+  background: color-mix(in srgb, var(--romeo-pink) 10%, transparent) !important;
+  border-left: 2px solid var(--romeo-pink) !important;
+}
+[class*="mentioned_"]::before { background: var(--romeo-pink) !important; }
+.mention, [class*="mention"] { color: var(--romeo-pink) !important; background: color-mix(in srgb, var(--romeo-pink) 16%, transparent) !important; }
+
+/* server icons: rounded neon ring on hover / selected */
+[class*="listItem_"] [class*="wrapper_"]:hover, [class*="listItem_"] [class*="selected_"] [class*="wrapper_"] {
+  box-shadow: 0 0 0 2px var(--romeo-green), var(--romeo-glow) color-mix(in srgb, var(--romeo-green) 55%, transparent);
+  border-radius: 30%;
+}
+
+/* popouts, menus, modals */
+[class*="menu_"], [class*="popout_"], [class*="userPopout"], [class*="root_"][role="dialog"], [class*="modal_"] {
+  background: var(--romeo-bg-float) !important;
+  border: var(--romeo-border) solid var(--romeo-green) !important;
+  border-radius: var(--romeo-radius) !important;
+  box-shadow: 0 0 24px color-mix(in srgb, var(--romeo-pink) 25%, transparent) !important;
+}
+[class*="item_"][class*="focused_"] { background: var(--romeo-pink) !important; color: #000 !important; }
+
+/* buttons */
+[class*="lookFilled_"][class*="colorBrand_"], button[class*="colorBrand"] {
+  background: var(--romeo-pink) !important; color: #000 !important; font-weight: 700;
+  box-shadow: var(--romeo-glow) color-mix(in srgb, var(--romeo-pink) 45%, transparent);
+}
+[class*="lookFilled_"][class*="colorGreen_"] { background: var(--romeo-green) !important; color: #000 !important; }
+
+/* online dots */
+rect[fill="#23a55a"], rect[fill="var(--status-positive)"], foreignObject[mask*="online"] rect { fill: var(--romeo-green) !important; }
+
+/* scrollbars */
+::-webkit-scrollbar-thumb { background: var(--romeo-green) !important; border-radius: 8px; }
+::selection { background: var(--romeo-pink); color: #000; }
+
+/* ============================================================
+   Code blocks = VS Code romeo syntax colours
+   ============================================================ */
+code, pre, .hljs { font-family: var(--romeo-font) !important; }
+pre code, .hljs {
+  background: #000 !important;
+  border: var(--romeo-border) solid color-mix(in srgb, var(--romeo-green) 60%, transparent) !important;
+  border-radius: var(--romeo-radius) !important;
+  color: var(--romeo-text) !important;
+}
+:not(pre) > code { background: color-mix(in srgb, var(--romeo-green) 12%, transparent) !important; color: var(--romeo-green) !important; border: none !important; }
+.hljs-keyword, .hljs-selector-tag, .hljs-built_in, .hljs-literal { color: var(--romeo-pink) !important; }
+.hljs-string, .hljs-attr, .hljs-template-tag { color: var(--romeo-green) !important; }
+.hljs-title, .hljs-function, .hljs-title.function_ { color: var(--romeo-cyan) !important; }
+.hljs-number, .hljs-symbol { color: var(--romeo-yellow) !important; }
+.hljs-comment, .hljs-quote { color: var(--romeo-muted) !important; font-style: italic; }
+.hljs-type, .hljs-class, .hljs-title.class_ { color: #ff79c6 !important; }
+.hljs-variable, .hljs-params { color: var(--romeo-text) !important; }
+
+}
